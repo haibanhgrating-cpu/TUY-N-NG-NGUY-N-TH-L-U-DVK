@@ -27,13 +27,13 @@ export const PhotoStorySection: React.FC<PhotoStorySectionProps> = ({photoStorie
   return (
     <section
       id="hinh-anh-thuc-te"
-      className="no-print scroll-mt-20 border-b border-[#E6E1D6] bg-[#FBF9F5]"
+      className="no-print scroll-mt-28 border-b border-[#DCE4EF] bg-[#F7F9FC]"
     >
       <div className="mx-auto max-w-[1320px] px-6 py-14 lg:py-20">
         <RevealSection>
-          <div className="flex flex-col gap-3 border-b border-[#E6E1D6] pb-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[#DCE4EF] pb-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#14532D]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B4EA2]">
                 Phần II · Hình ảnh &amp; Nội dung thực tế
               </p>
               <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl">
@@ -54,11 +54,11 @@ export const PhotoStorySection: React.FC<PhotoStorySectionProps> = ({photoStorie
             return (
               <RevealSection key={story.id} delay={idx * 0.06}>
                 <article
-                  className="grid grid-cols-1 items-center gap-8 border-b border-[#E6E1D6] pb-12 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-12"
+                  className="grid grid-cols-1 items-center gap-8 border-b border-[#DCE4EF] pb-12 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-12"
                 >
                 <div className={isReversed ? 'lg:order-2 lg:col-span-7' : 'lg:col-span-7'}>
                   <figure>
-                    <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E6E1D6] bg-[#EBE6DF]">
+                    <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#DCE4EF] bg-[#E4EAF3]">
                       {!imgFailed ? (
                         <>
                           <img
@@ -94,7 +94,7 @@ export const PhotoStorySection: React.FC<PhotoStorySectionProps> = ({photoStorie
                 </div>
 
                 <div className={isReversed ? 'lg:order-1 lg:col-span-5' : 'lg:col-span-5'}>
-                  <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#854D0E]">
+                  <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#B7791F]">
                     <span>{story.figureNumber}</span>
                     <span aria-hidden="true">·</span>
                     <span>{story.subtitle}</span>
@@ -121,10 +121,10 @@ export const PhotoStorySection: React.FC<PhotoStorySectionProps> = ({photoStorie
           aria-labelledby="lightbox-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
         >
-          <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E6E1D6] bg-[#FBF9F5] p-4 sm:p-6">
-            <div className="flex items-center justify-between gap-4 border-b border-[#E6E1D6] pb-3">
+          <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#DCE4EF] bg-[#F7F9FC] p-4 sm:p-6">
+            <div className="flex items-center justify-between gap-4 border-b border-[#DCE4EF] pb-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#14532D]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0B4EA2]">
                   {lightboxItem.figureNumber}
                 </p>
                 <h3 id="lightbox-title" className="font-editorial text-lg font-semibold text-[#1C1917]">
@@ -135,12 +135,12 @@ export const PhotoStorySection: React.FC<PhotoStorySectionProps> = ({photoStorie
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Đóng xem ảnh phóng to"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#57534E] hover:bg-[#EBE6DF] hover:text-[#1C1917]"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#57534E] hover:bg-[#E4EAF3] hover:text-[#1C1917]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="mt-4 overflow-hidden rounded-xl bg-[#EBE6DF]">
+            <div className="mt-4 overflow-hidden rounded-xl bg-[#E4EAF3]">
               <img
                 src={lightboxItem.image}
                 alt={lightboxItem.alt}

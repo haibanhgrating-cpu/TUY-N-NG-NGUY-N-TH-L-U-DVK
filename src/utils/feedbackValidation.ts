@@ -64,7 +64,7 @@ export function buildFeedbackMailtoHref(options: {
   message: string;
 }): string {
   const label = FEEDBACK_CATEGORY_LABELS[options.category] || 'Góp ý';
-  const subject = `[Dân vận số – Nguyễn Thị Lầu] ${label}`;
+  const subject = `[Tuyến đường Nguyễn Thị Lầu] ${label}`;
   const lines = [
     `Kính gửi Ban điều hành Tuyến đường xanh Nguyễn Thị Lầu,`,
     '',

@@ -9,26 +9,26 @@ import {
 import {ROUTE_WAYPOINTS} from './routeMapData';
 
 export const DEFAULT_SITE_CONTENT: RouteSiteContent = {
-  siteTitle: 'Dân vận số – Tuyến đường xanh Nguyễn Thị Lầu',
+  siteTitle: 'Tuyến đường Nguyễn Thị Lầu – Sáng, Xanh, Sạch, Đẹp',
   ribbonItems: [
-    'Mô hình Dân vận khéo chuyển đổi số',
-    'Tuyến đường Nguyễn Thị Lầu',
-    'Truy cập di động qua mã QR miễn phí',
+    'Số hóa tuyến đường Sáng – Xanh – Sạch – Đẹp',
+    'Đoàn Thanh niên xã Nhựt Tảo',
+    'Tuyến đường Nguyễn Thị Lầu · 3,9 km',
   ],
   leadParagraph:
-    'Trang thông tin điện tử “Dân vận số – Tuyến đường xanh Nguyễn Thị Lầu” là cầu nối số hóa giữa chính quyền, các đoàn thể và từng hộ dân sinh sống trên tuyến đường. Chỉ cần quét mã QR tại bảng tin đầu tuyến, mọi người dân đều có thể tra cứu quy ước văn minh đô thị, theo dõi hình ảnh thực tế và gửi ý kiến đóng góp trực tiếp trên điện thoại mà không cần tên miền riêng hay cài đặt ứng dụng phức tạp.',
+    'Ngày 11/10/2026, Đoàn Thanh niên xã Nhựt Tảo triển khai ra mắt mô hình “Số hóa tuyến đường Sáng – Xanh – Sạch – Đẹp” trên tuyến đường Nguyễn Thị Lầu, với chiều dài 3,9 km. Mô hình tập trung thu thập, số hóa dữ liệu từ năm 2022 đến nay, tái hiện hành trình đổi thay của tuyến đường Nguyễn Thị Lầu: từ quá trình vận động Nhân dân hiến đất, đóng góp kinh phí mở rộng đường giao thông nông thôn theo Nghị quyết số 22 của Huyện ủy Tân Trụ, đến các hoạt động trồng, chăm sóc cây xanh, xây dựng cảnh quan môi trường.',
   goalHeading: 'Mục tiêu trọng tâm',
   goalSummary:
     'Xây dựng tuyến đường kiểu mẫu hài hòa giữa cảnh quan xanh bền vững, nếp sống văn minh và công nghệ dân vận gần dân.',
   goalFooterNote: 'Cập nhật minh bạch · Phản hồi kịp thời',
   heroImage: ROUTE_IMAGES.hero,
   heroCaption:
-    'Ảnh 01 — Cảnh quan hàng cây xanh, thảm hoa và vỉa hè thông thoáng dọc tuyến đường Nguyễn Thị Lầu vào buổi sáng.',
+    'Ảnh 01 — Tuyến đường Nguyễn Thị Lầu (dài 3,9 km), nơi Đoàn Thanh niên xã Nhựt Tảo ra mắt mô hình “Số hóa tuyến đường Sáng – Xanh – Sạch – Đẹp” ngày 11/10/2026.',
   kioskImage: ROUTE_IMAGES.kiosk,
   kioskCaption:
     'Bảng thông tin công cộng tích hợp mã QR đặt tại điểm sinh hoạt đầu tuyến đường Nguyễn Thị Lầu.',
   pullQuote:
-    '“Mỗi mét vỉa hè xanh sạch là kết quả của sự tự giác, đồng lòng giữa từng hộ gia đình và các tổ chức đoàn thể trên tuyến đường Nguyễn Thị Lầu.”',
+    '“Mỗi mét đường được mở rộng, mỗi hàng cây xanh là kết quả của sự đồng lòng giữa từng hộ dân và các tổ chức đoàn thể trên tuyến đường Nguyễn Thị Lầu.”',
   specifications: ROUTE_SPECIFICATIONS,
   pillars: ROUTE_PILLARS,
   photoStories: PHOTO_STORIES,

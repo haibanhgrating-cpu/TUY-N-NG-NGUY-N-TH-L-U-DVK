@@ -36,14 +36,14 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.fillStyle = '#FBF9F5';
+    ctx.fillStyle = '#F7F9FC';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.strokeStyle = '#14532D';
+    ctx.strokeStyle = '#0B4EA2';
     ctx.lineWidth = 5;
     ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
 
-    ctx.fillStyle = '#14532D';
+    ctx.fillStyle = '#0B4EA2';
     ctx.font = '600 22px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('MÔ HÌNH DÂN VẬN KHÉO CHUYỂN ĐỔI SỐ', canvas.width / 2, 128);
@@ -76,7 +76,7 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
     ctx.font = '400 18px monospace';
     ctx.fillText(shareUrl.slice(0, 58), canvas.width / 2, 965);
 
-    ctx.fillStyle = '#14532D';
+    ctx.fillStyle = '#0B4EA2';
     ctx.font = '600 22px sans-serif';
     ctx.fillText('Sáng – Xanh – Sạch – Đẹp · Vì cộng đồng văn minh', canvas.width / 2, 1080);
 
@@ -96,8 +96,8 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
       aria-labelledby="poster-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-[#E6E1D6] bg-white p-6 shadow-xl">
-        <div className="no-print flex items-center justify-between border-b border-[#E6E1D6] pb-4">
+      <div className="relative w-full max-w-lg rounded-2xl border border-[#DCE4EF] bg-white p-6 shadow-xl">
+        <div className="no-print flex items-center justify-between border-b border-[#DCE4EF] pb-4">
           <h2 id="poster-modal-title" className="font-editorial text-lg font-bold text-[#1C1917]">
             Bảng mã QR gắn tuyến đường
           </h2>
@@ -105,14 +105,14 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại bảng in mã QR"
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#57534E] hover:bg-[#F3EFE6] hover:text-[#1C1917]"
+            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#57534E] hover:bg-[#EDF2F9] hover:text-[#1C1917]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-5 flex flex-col items-center rounded-xl border border-[#14532D]/30 bg-[#FBF9F5] p-6 text-center">
-          <p className="text-xs font-semibold tracking-wider text-[#14532D]">
+        <div className="mt-5 flex flex-col items-center rounded-xl border border-[#0B4EA2]/30 bg-[#F7F9FC] p-6 text-center">
+          <p className="text-xs font-semibold tracking-wider text-[#0B4EA2]">
             MÔ HÌNH DÂN VẬN KHÉO CHUYỂN ĐỔI SỐ
           </p>
           <p className="mt-2 font-editorial text-xl font-bold text-[#1C1917]">
@@ -133,7 +133,7 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
           <button
             type="button"
             onClick={handleDownloadPoster}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6CEBE] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#FBF9F5] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#C7D3E4] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F7F9FC] whitespace-nowrap shrink-0"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Tải ảnh bảng QR</span>
@@ -141,7 +141,7 @@ export const PrintPosterModal: React.FC<PrintPosterModalProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#14532D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#166534] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B4EA2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#093F86] whitespace-nowrap shrink-0"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
             <span>In bảng QR</span>

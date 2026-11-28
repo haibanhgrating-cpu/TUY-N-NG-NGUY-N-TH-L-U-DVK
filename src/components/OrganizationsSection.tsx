@@ -81,13 +81,13 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
   return (
     <section
       id="to-chuc-phu-trach"
-      className="no-print scroll-mt-20 border-b border-[#E6E1D6] bg-white"
+      className="no-print scroll-mt-28 border-b border-[#DCE4EF] bg-white"
     >
       <div className="mx-auto max-w-[1320px] px-6 py-14 lg:py-20">
         <RevealSection>
-          <div className="flex flex-col gap-5 border-b border-[#E6E1D6] pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 border-b border-[#DCE4EF] pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#14532D]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B4EA2]">
                 Phần III · Tổ chức phụ trách
               </p>
               <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl">
@@ -98,7 +98,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
             <div
               role="group"
               aria-label="Lọc đơn vị phụ trách"
-              className="flex flex-wrap items-center gap-1 rounded-xl bg-[#F3EFE6] p-1"
+              className="flex flex-wrap items-center gap-1 rounded-xl bg-[#EDF2F9] p-1"
             >
               <button
                 type="button"
@@ -129,7 +129,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
           </div>
 
           {/* Organizations Structured List */}
-          <div className="mt-8 divide-y divide-[#E6E1D6] border-b border-[#E6E1D6]">
+          <div className="mt-8 divide-y divide-[#DCE4EF] border-b border-[#DCE4EF]">
             {visibleOrgs.map((org) => (
               <div
                 key={org.id}
@@ -137,14 +137,14 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
               >
                 <div className="lg:col-span-5">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#854D0E]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#B7791F]">
                       {org.order}
                     </span>
                     <h3 className="font-editorial text-xl font-semibold text-[#1C1917]">
                       {org.name}
                     </h3>
                   </div>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#14532D]">
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#0B4EA2]">
                     {org.role}
                   </p>
                 </div>
@@ -183,7 +183,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                       value={author}
                       onChange={(e) => setAuthor(e.target.value)}
                       placeholder="Ví dụ: Nguyễn Văn An"
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#14532D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+                      className="mt-1.5 w-full rounded-lg border border-[#C7D3E4] bg-[#F7F9FC] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#0B4EA2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]/15"
                     />
                     {formErrors.author ? (
                       <p role="alert" className="mt-1 text-xs font-medium text-red-700">
@@ -202,7 +202,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                       value={phoneOrUnit}
                       onChange={(e) => setPhoneOrUnit(e.target.value)}
                       placeholder="Ví dụ: Số nhà 24 · 0909..."
-                      className="mt-1.5 w-full rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#14532D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+                      className="mt-1.5 w-full rounded-lg border border-[#C7D3E4] bg-[#F7F9FC] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#0B4EA2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]/15"
                     />
                   </div>
                 </div>
@@ -217,7 +217,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Nhập ý kiến đóng góp xây dựng tuyến đường xanh Nguyễn Thị Lầu..."
-                    className="mt-1.5 w-full rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#14532D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+                    className="mt-1.5 w-full rounded-lg border border-[#C7D3E4] bg-[#F7F9FC] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#0B4EA2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B4EA2]/15"
                   />
                   {formErrors.message ? (
                     <p role="alert" className="mt-1 text-xs font-medium text-red-700">
@@ -235,7 +235,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                 {submitNotice ? (
                   <div
                     role="status"
-                    className="flex items-center gap-2 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2.5 text-xs font-medium text-[#14532D]"
+                    className="flex items-center gap-2 rounded-lg border border-[#BFD7FB] bg-[#EEF5FF] px-3.5 py-2.5 text-xs font-medium text-[#0B4EA2]"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{submitNotice}</span>
@@ -245,7 +245,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534] disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B4EA2] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#093F86] disabled:opacity-60 whitespace-nowrap"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{submitting ? 'Đang gửi góp ý...' : 'Gửi góp ý tuyến đường'}</span>
@@ -254,8 +254,8 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[#E6E1D6] bg-[#FBF9F5] p-6">
-                <div className="flex items-center justify-between border-b border-[#E6E1D6] pb-3">
+              <div className="rounded-2xl border border-[#DCE4EF] bg-[#F7F9FC] p-6">
+                <div className="flex items-center justify-between border-b border-[#DCE4EF] pb-3">
                   <h4 className="font-editorial text-lg font-semibold text-[#1C1917]">
                     Ý kiến đóng góp gần đây
                   </h4>
@@ -271,7 +271,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                     Chưa có ý kiến đóng góp nào. Hãy gửi phản hồi đầu tiên cho tuyến đường.
                   </p>
                 ) : (
-                  <ul className="mt-2 divide-y divide-[#E6E1D6]" data-testid="feedback-list">
+                  <ul className="mt-2 divide-y divide-[#DCE4EF]" data-testid="feedback-list">
                     {feedbackList.slice(0, 5).map((item) => (
                       <li key={item.id} className="py-4 first:pt-2 last:pb-1">
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#57534E]">

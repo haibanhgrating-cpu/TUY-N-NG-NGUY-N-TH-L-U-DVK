@@ -46,22 +46,8 @@ interface StoredAdminAuth {
   claimedAt: string;
 }
 
-const DEFAULT_FEEDBACK: CitizenFeedbackRecord[] = [
-  {
-    id: 'fb-seed-1',
-    author: 'Nguyễn Thị Hoa',
-    phoneOrUnit: 'Hội viên Khu phố 2',
-    message: 'Hàng cây xanh dọc tuyến Nguyễn Thị Lầu buổi sáng rất thoáng mát, vỉa hè sạch sẽ.',
-    createdAt: '2026-11-20T08:30:00.000Z',
-  },
-  {
-    id: 'fb-seed-2',
-    author: 'Lê Minh Tuấn',
-    phoneOrUnit: 'Cư dân số nhà 18',
-    message: 'Bảng mã QR đặt tại đầu tuyến giúp bà con tra cứu lịch thu gom rác và thông tin rất thuận tiện.',
-    createdAt: '2026-11-24T14:15:00.000Z',
-  },
-];
+// Không dùng góp ý mẫu: chỉ hiện góp ý thật do người dân gửi.
+const DEFAULT_FEEDBACK: CitizenFeedbackRecord[] = [];
 
 function cloneDefaultContent(): RouteSiteContent {
   return JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT)) as RouteSiteContent;

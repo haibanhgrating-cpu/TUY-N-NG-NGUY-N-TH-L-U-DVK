@@ -1,14 +1,21 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {BackToTop} from './components/BackToTop';
+import {BeforeAfterSection} from './components/BeforeAfterSection';
+import {ContactSection} from './components/ContactSection';
 import {ContentAdminModal} from './components/ContentAdminModal';
 import {FloatingContactFab} from './components/FloatingContactFab';
-import {HeroSection} from './components/HeroSection';
-import {MapSection} from './components/MapSection';
+import {HeroSlider} from './components/HeroSlider';
+import {IntroSection} from './components/IntroSection';
+import {JourneySection} from './components/JourneySection';
+import {SatelliteMapSection} from './components/SatelliteMapSection';
+import {NewsSection} from './components/NewsSection';
 import {OrganizationsSection} from './components/OrganizationsSection';
-import {PhotoStorySection} from './components/PhotoStorySection';
 import {QrShareSection} from './components/QrShareSection';
 import {RouteInfoSection} from './components/RouteInfoSection';
-import {TopBar} from './components/TopBar';
+import {SiteFooter} from './components/SiteFooter';
+import {SiteHeader} from './components/SiteHeader';
 import {DEFAULT_SITE_CONTENT} from './data/defaultContent';
+import {NEWS_ITEMS} from './data/siteExtras';
 import type {RouteSiteContent} from './utils/contentSchema';
 import type {CitizenFeedbackRecord} from './utils/feedbackValidation';
 
@@ -102,13 +109,18 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FBF9F5] pb-16 text-[#1C1917] sm:pb-0">
-      <TopBar onFocusQr={handleFocusQr} />
+    <div id="top" className="min-h-screen bg-[#F7F9FC] pb-16 text-[#1C1917] sm:pb-0">
+      <SiteHeader onFocusQr={handleFocusQr} contactEmail={siteContent.contactEmail} />
       <main>
-        <HeroSection content={siteContent} onFocusQr={handleFocusQr} />
+        <HeroSlider content={siteContent} onFocusQr={handleFocusQr} />
+        <IntroSection content={siteContent} />
         <RouteInfoSection content={siteContent} />
-        <MapSection waypoints={siteContent.waypoints} />
-        <PhotoStorySection photoStories={siteContent.photoStories} />
+        <JourneySection photoStories={siteContent.photoStories} />
+        <BeforeAfterSection />
+        <SatelliteMapSection />
+        {/* Sơ đồ điểm mốc cũ (số liệu mẫu 720 m) tạm ẩn cho tới khi có điểm mốc thật:
+        <MapSection waypoints={siteContent.waypoints} /> */}
+        <NewsSection items={NEWS_ITEMS} />
         <OrganizationsSection
           organizations={siteContent.organizations}
           feedbackList={feedbackList}
@@ -122,6 +134,9 @@ export default function App() {
           onOpenAdmin={() => setAdminModalOpen(true)}
         />
       </main>
+      <ContactSection />
+      <SiteFooter content={siteContent} onFocusQr={handleFocusQr} />
+      <BackToTop />
       <FloatingContactFab
         recipientEmail={siteContent.contactEmail}
         onFeedbackCreated={handleFeedbackCreated}

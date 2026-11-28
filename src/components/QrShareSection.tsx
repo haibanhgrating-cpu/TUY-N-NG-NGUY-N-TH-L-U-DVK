@@ -64,13 +64,13 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
     <section
       id="qr-access"
       ref={sectionRef}
-      className="no-print scroll-mt-20 bg-[#FBF9F5]"
+      className="no-print scroll-mt-28 bg-[#F7F9FC]"
     >
       <div className="mx-auto max-w-[1320px] px-6 py-14 lg:py-20">
         <RevealSection>
-          <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-[#E6E1D6] bg-white p-6 sm:p-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-[#DCE4EF] bg-white p-6 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#14532D]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0B4EA2]">
               Truy cập di động · Không cần tên miền
             </p>
             <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#1C1917]">
@@ -84,7 +84,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#14532D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B4EA2] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#093F86] whitespace-nowrap"
               >
                 {copied ? (
                   <>
@@ -102,7 +102,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadQr}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6CEBE] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#FBF9F5] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#C7D3E4] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F7F9FC] whitespace-nowrap"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Tải mã QR (PNG)</span>
@@ -111,7 +111,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setPosterOpen(true)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D6CEBE] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#FBF9F5] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#C7D3E4] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F7F9FC] whitespace-nowrap"
               >
                 <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>In bảng QR gắn tuyến đường</span>
@@ -124,7 +124,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
               </p>
             ) : null}
 
-            <div className="mt-6 border-t border-[#E6E1D6] pt-4">
+            <div className="mt-6 border-t border-[#DCE4EF] pt-4">
               <p className="text-xs font-medium text-[#57534E]">Địa chỉ truy cập hiện tại:</p>
               <p
                 title={shareUrl}
@@ -138,7 +138,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
                 type="button"
                 onClick={() => setShowHostEditor((prev) => !prev)}
                 aria-expanded={showHostEditor}
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D] hover:underline"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#0B4EA2] hover:underline"
               >
                 <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
@@ -159,7 +159,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
                     value={customBaseUrl}
                     onChange={(e) => setCustomBaseUrl(e.target.value)}
                     placeholder={defaultBaseUrl}
-                    className="mt-1.5 w-full rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 font-mono text-xs text-[#1C1917] focus:border-[#14532D] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#C7D3E4] bg-[#F7F9FC] px-3 py-2 font-mono text-xs text-[#1C1917] focus:border-[#0B4EA2] focus:bg-white focus:outline-none"
                   />
                 </div>
               ) : null}
@@ -167,7 +167,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
           </div>
 
           <div className="flex flex-col items-center justify-center lg:col-span-5">
-            <div className="rounded-2xl border border-[#E6E1D6] bg-[#FBF9F5] p-6 text-center">
+            <div className="rounded-2xl border border-[#DCE4EF] bg-[#F7F9FC] p-6 text-center">
               <QrCodeBox
                 value={shareUrl}
                 size={220}
@@ -185,7 +185,7 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
         </RevealSection>
       </div>
 
-      <footer className="border-t border-[#E6E1D6] bg-[#FBF9F5] pb-20 sm:pb-12">
+      <footer className="border-t border-[#DCE4EF] bg-[#F7F9FC] pb-20 sm:pb-12">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-6 py-6 text-xs text-[#57534E] sm:flex-row sm:items-center sm:pr-48">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <span className="font-editorial text-sm font-semibold text-[#1C1917]">
@@ -198,9 +198,9 @@ export const QrShareSection: React.FC<QrShareSectionProps> = ({
           <button
             type="button"
             onClick={onOpenAdmin}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CEBE] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE6] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#C7D3E4] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#EDF2F9] whitespace-nowrap shrink-0"
           >
-            <KeyRound className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+            <KeyRound className="h-3.5 w-3.5 text-[#0B4EA2]" aria-hidden="true" />
             <span>Quản trị nội dung (API)</span>
           </button>
         </div>
