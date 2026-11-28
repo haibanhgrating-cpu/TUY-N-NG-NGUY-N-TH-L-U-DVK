@@ -2,7 +2,7 @@
  * Nhận góp ý từ trang "Tuyến đường Nguyễn Thị Lầu" và ghi vào Google Sheets.
  *
  * Cách dùng:
- * 1. Mở bảng tính Google Sheets → Tiện ích mở rộng → Apps Script.
+ * 1. Mở script.google.com → Dự án mới (hoặc từ bảng tính: Tiện ích → Apps Script).
  * 2. Xóa hết mã có sẵn, dán toàn bộ file này vào, bấm Lưu.
  * 3. Sửa MA_BI_MAT bên dưới thành một chuỗi do bạn tự đặt (giống giá trị SHEETS_TOKEN trên Render).
  * 4. (Tùy chọn) Điền EMAIL_BAO_TIN để nhận email mỗi khi có góp ý mới.
@@ -14,6 +14,7 @@
 
 const MA_BI_MAT = 'DOI_THANH_MA_BI_MAT_CUA_BAN';
 const EMAIL_BAO_TIN = ''; // ví dụ: 'nhuttaodtn01072025@gmail.com' ; để trống nếu không cần
+const ID_BANG_TINH = '1X0napxDGg8YcF3eOC9I5uHt39Oip8ZBYYFVT4kAbevk';
 const TEN_TRANG_TINH = 'Góp ý';
 const TIEU_DE_COT = ['Thời gian', 'Họ tên', 'SĐT / Đơn vị', 'Nội dung góp ý', 'Trạng thái xử lý', 'Người xử lý', 'Ghi chú'];
 
@@ -45,7 +46,7 @@ function doPost(e) {
           'Họ tên: ' + (data.author || '') + '\n' +
           'SĐT / Đơn vị: ' + (data.phoneOrUnit || '') + '\n' +
           'Nội dung: ' + (data.message || '') + '\n\n' +
-          'Xem toàn bộ góp ý: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+          'Xem toàn bộ góp ý: ' + SpreadsheetApp.openById(ID_BANG_TINH).getUrl(),
       });
     }
 
@@ -56,7 +57,7 @@ function doPost(e) {
 }
 
 function layTrangTinh_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(ID_BANG_TINH);
   let sheet = ss.getSheetByName(TEN_TRANG_TINH);
   if (!sheet) sheet = ss.insertSheet(TEN_TRANG_TINH);
   if (sheet.getLastRow() === 0) {
@@ -72,6 +73,12 @@ function layTrangTinh_() {
 function chongCongThuc_(value) {
   const s = String(value == null ? '' : value);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+/** Chạy hàm này một lần trong trình chỉnh sửa để cấp quyền và tạo dòng tiêu đề. */
+function kiemTra() {
+  const sheet = layTrangTinh_();
+  Logger.log('Đã sẵn sàng: ' + sheet.getParent().getName() + ' / ' + sheet.getName());
 }
 
 function traVe_(obj) {
