@@ -1,5 +1,4 @@
 export const ROUTE_IMAGES = {
-  // Ảnh thực tế từ Google Drive (đã chia sẻ "Bất kỳ ai có đường liên kết").
   hero: 'https://drive.google.com/thumbnail?id=1240rAxXmQiZJVnNnxXJVvdz-y7r0EY5j&sz=w1600',
   treelined: 'https://drive.google.com/thumbnail?id=1ZfnSCxsvwLZvRiq1-hgUhc8TVQ0nZY7D&sz=w1600',
   civilized: 'https://drive.google.com/thumbnail?id=1YLLr2u45DygFyR7LWCgx5DIV2fZarvAQ&sz=w1600',
