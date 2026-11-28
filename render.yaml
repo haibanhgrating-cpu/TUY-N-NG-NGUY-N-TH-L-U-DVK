@@ -1,0 +1,18 @@
+# Cấu hình triển khai miễn phí trên Render (https://render.com)
+services:
+  - type: web
+    name: dan-van-so-nguyen-thi-lau
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production npm start
+    healthCheckPath: /api/content
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Nhập giá trị thật trên trang Render khi tạo dịch vụ (không lưu trong mã).
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CONTENT_ADMIN_KEY
+        sync: false
