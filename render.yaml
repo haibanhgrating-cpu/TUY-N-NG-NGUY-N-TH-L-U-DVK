@@ -16,3 +16,8 @@ services:
         sync: false
       - key: CONTENT_ADMIN_KEY
         sync: false
+      # Góp ý của người dân được ghi vào Google Sheets (xem google-sheets/GopY.gs).
+      - key: SHEETS_WEBHOOK_URL
+        sync: false
+      - key: SHEETS_TOKEN
+        sync: false

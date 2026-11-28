@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
-import {CheckCircle2, Send} from 'lucide-react';
+import {CheckCircle2, Phone, Send, ShieldCheck} from 'lucide-react';
 import type {ResponsibleOrganization} from '../data/routeData';
+import {CONTACT_PEOPLE} from '../data/siteExtras';
 import {
   hasFeedbackErrors,
   validateCitizenFeedback,
@@ -17,8 +18,6 @@ interface OrganizationsSectionProps {
 
 export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
   organizations,
-  feedbackList,
-  loadingFeedback,
   onFeedbackCreated,
 }) => {
   const [selectedOrgId, setSelectedOrgId] = useState<string>('all');
@@ -70,7 +69,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
       setPhoneOrUnit('');
       setMessage('');
       setFormErrors({});
-      setSubmitNotice('Đã ghi nhận ý kiến của bạn gửi tới Tổ chức phụ trách tuyến đường.');
+      setSubmitNotice('Cảm ơn bà con! Góp ý đã được chuyển tới Ban ấp và Đoàn Thanh niên xã.');
     } catch {
       setSubmitError('Không thể kết nối máy chủ để gửi góp ý.');
     } finally {
@@ -255,41 +254,37 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
 
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-[#DCE4EF] bg-[#F7F9FC] p-6">
-                <div className="flex items-center justify-between border-b border-[#DCE4EF] pb-3">
-                  <h4 className="font-editorial text-lg font-semibold text-[#1C1917]">
-                    Ý kiến đóng góp gần đây
-                  </h4>
-                  <span className="font-mono text-xs tabular-nums text-[#57534E]">
-                    {feedbackList.length} ghi nhận
-                  </span>
-                </div>
-
-                {loadingFeedback ? (
-                  <p className="py-6 text-sm text-[#57534E]">Đang tải danh sách góp ý...</p>
-                ) : feedbackList.length === 0 ? (
-                  <p className="py-6 text-sm text-[#57534E]">
-                    Chưa có ý kiến đóng góp nào. Hãy gửi phản hồi đầu tiên cho tuyến đường.
-                  </p>
-                ) : (
-                  <ul className="mt-2 divide-y divide-[#DCE4EF]" data-testid="feedback-list">
-                    {feedbackList.slice(0, 5).map((item) => (
-                      <li key={item.id} className="py-4 first:pt-2 last:pb-1">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#57534E]">
-                          <span className="font-semibold text-[#1C1917]">{item.author}</span>
-                          {item.phoneOrUnit ? (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span>{item.phoneOrUnit}</span>
-                            </>
-                          ) : null}
-                        </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#292524]">
-                          {item.message}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <h4 className="flex items-center gap-2 text-lg font-bold text-[#0B4EA2]">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                  Góp ý được bảo mật
+                </h4>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#44403C]">
+                  <li>
+                    Góp ý của bà con được chuyển <strong>riêng</strong> tới Ban ấp và Đoàn Thanh niên xã, không
+                    hiển thị công khai trên trang.
+                  </li>
+                  <li>Họ tên, số điện thoại chỉ dùng để liên hệ lại khi cần làm rõ hoặc báo kết quả xử lý.</li>
+                  <li>Việc cần xử lý gấp, bà con vui lòng gọi trực tiếp:</li>
+                </ul>
+                <ul className="mt-3 space-y-2">
+                  {CONTACT_PEOPLE.map((p) => (
+                    <li key={p.phone}>
+                      <a
+                        href={`tel:${p.phone}`}
+                        className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-[#DCE4EF] transition-colors hover:bg-[#EEF5FF]"
+                      >
+                        <span>
+                          <span className="block text-xs font-bold uppercase tracking-wider text-[#B7791F]">{p.title}</span>
+                          <span className="block font-semibold text-[#1C1917]">{p.name}</span>
+                        </span>
+                        <span className="flex items-center gap-1.5 font-extrabold tabular-nums text-[#0B4EA2]">
+                          <Phone className="h-4 w-4" aria-hidden="true" />
+                          {p.phoneDisplay}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

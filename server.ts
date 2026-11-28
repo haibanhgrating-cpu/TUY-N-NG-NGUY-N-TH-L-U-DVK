@@ -335,11 +335,13 @@ async function startServer() {
     res.json({content: siteContent});
   });
 
+  // Góp ý chứa họ tên, số điện thoại người dân nên không công khai ra ngoài.
+  // Admin xem góp ý trong Google Sheets (xem thư mục google-sheets/).
   app.get('/api/feedback', (_req, res) => {
-    res.json({items: feedbackList.slice(0, 20)});
+    res.json({items: []});
   });
 
-  app.post('/api/feedback', (req, res) => {
+  app.post('/api/feedback', async (req, res) => {
     const body = req.body as {author?: string; phoneOrUnit?: string; message?: string};
     const input = {
       author: typeof body?.author === 'string' ? body.author : '',
@@ -361,9 +363,37 @@ async function startServer() {
       createdAt: new Date().toISOString(),
     };
 
-    feedbackList = [record, ...feedbackList].slice(0, 50);
-    saveFeedbackList(feedbackList);
-    res.status(201).json({item: record});
+    const webhook = process.env.SHEETS_WEBHOOK_URL;
+    if (webhook) {
+      try {
+        const r = await fetch(webhook, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({...record, token: process.env.SHEETS_TOKEN || ''}),
+          redirect: 'follow',
+        });
+        const text = await r.text();
+        let ok = r.ok;
+        try {
+          ok = ok && (JSON.parse(text) as {ok?: boolean}).ok === true;
+        } catch {
+          ok = false;
+        }
+        if (!ok) throw new Error(`Sheets webhook rejected: ${r.status} ${text.slice(0, 200)}`);
+      } catch (err) {
+        console.error('Could not forward feedback to Google Sheets:', err);
+        res.status(502).json({
+          error: 'Chưa gửi được góp ý, vui lòng thử lại sau hoặc gọi điện trực tiếp cho Ban ấp.',
+        });
+        return;
+      }
+    } else {
+      // Chưa cấu hình Google Sheets (ví dụ khi chạy thử trên máy): lưu tạm vào file.
+      feedbackList = [record, ...feedbackList].slice(0, 50);
+      saveFeedbackList(feedbackList);
+    }
+
+    res.status(201).json({item: {...record, author: '', phoneOrUnit: ''}});
   });
 
   app.post('/api/pages', (req, res) => {

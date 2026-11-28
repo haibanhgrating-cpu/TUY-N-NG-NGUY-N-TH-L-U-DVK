@@ -87,7 +87,7 @@ export const FloatingContactFab: React.FC<FloatingContactFabProps> = ({
       setPhoneOrUnit('');
       setMessage('');
       setErrors({});
-      setSubmitNotice('Đã gửi ý kiến thành công tới Ban điều hành tuyến đường.');
+      setSubmitNotice('Cảm ơn bà con! Góp ý đã được chuyển tới Ban ấp và Đoàn Thanh niên xã.');
     } catch {
       setSubmitError('Không thể kết nối máy chủ. Bạn có thể chuyển sang tab Gửi qua Email.');
     } finally {
