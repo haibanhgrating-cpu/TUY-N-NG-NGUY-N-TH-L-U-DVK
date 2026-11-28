@@ -1,0 +1,6 @@
+{
+  "name": "QuétMở — Tạo trang web quét mã QR không cần tên miền",
+  "description": "Tạo trang web di động, danh thiếp, menu hoặc thiệp mời và mở ngay trên điện thoại bằng cách quét mã QR, không cần mua tên miền.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

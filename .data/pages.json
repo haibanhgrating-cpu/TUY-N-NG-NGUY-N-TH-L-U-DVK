@@ -1,0 +1,62 @@
+{
+  "tra-sua-gio": {
+    "id": "tra-sua-gio",
+    "page": {
+      "template": "menu",
+      "theme": "emerald",
+      "title": "Quán Trà Sữa Gió Mới",
+      "subtitle": "Cà phê đặc sản & Bánh ngọt · 07:00 – 22:00",
+      "description": "Rang mộc mỗi tuần từ hạt Arabica Cầu Đất. Quét mã tại bàn để xem thực đơn và gọi món nhanh.",
+      "location": "42 Trần Cao Vân, Quận 3, TP.HCM",
+      "phone": "0909 222 333",
+      "email": "hello@caphemay.vn",
+      "coverImage": "/src/assets/images/preset_cafe_cover_1795827929893.jpg",
+      "links": [
+        {
+          "id": "m1",
+          "kind": "zalo",
+          "label": "Đặt nước qua Zalo",
+          "value": "0909222333"
+        },
+        {
+          "id": "m2",
+          "kind": "phone",
+          "label": "Gọi giữ bàn",
+          "value": "0909 222 333"
+        },
+        {
+          "id": "m3",
+          "kind": "map",
+          "label": "Chỉ đường tới quán",
+          "value": "42 Trần Cao Vân, Quận 3, TP.HCM"
+        }
+      ],
+      "items": [
+        {
+          "id": "mi1",
+          "title": "Bạc xỉu kem muối",
+          "detail": "45.000đ",
+          "note": "Món bán chạy nhất"
+        },
+        {
+          "id": "mi2",
+          "title": "Matcha Latte Uji",
+          "detail": "55.000đ",
+          "note": "Sữa yến mạch tùy chọn"
+        },
+        {
+          "id": "mi3",
+          "title": "Cà phê sữa đá truyền thống",
+          "detail": "35.000đ"
+        },
+        {
+          "id": "mi4",
+          "title": "Bánh sừng bò bơ Pháp",
+          "detail": "38.000đ",
+          "note": "Nướng mới lúc 8h sáng"
+        }
+      ]
+    },
+    "createdAt": "2026-11-28T01:08:20.771Z"
+  }
+}
