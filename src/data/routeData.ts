@@ -1,9 +1,10 @@
 export const ROUTE_IMAGES = {
-  hero: '/src/assets/images/dan_van_route_hero_1795828515111.jpg',
-  treelined: '/src/assets/images/tuyen_duong_cay_xanh_1795828515489.jpg',
-  civilized: '/src/assets/images/tuyen_duong_van_minh_1795828516112.jpg',
-  community: '/src/assets/images/cong_dong_dan_van_1795828515993.jpg',
-  kiosk: '/src/assets/images/dan_van_bang_tin_1795828516236.jpg',
+  // Ảnh thực tế từ Google Drive (đã chia sẻ "Bất kỳ ai có đường liên kết").
+  hero: 'https://drive.google.com/thumbnail?id=1240rAxXmQiZJVnNnxXJVvdz-y7r0EY5j&sz=w1600',
+  treelined: 'https://drive.google.com/thumbnail?id=1ZfnSCxsvwLZvRiq1-hgUhc8TVQ0nZY7D&sz=w1600',
+  civilized: 'https://drive.google.com/thumbnail?id=1YLLr2u45DygFyR7LWCgx5DIV2fZarvAQ&sz=w1600',
+  community: 'https://drive.google.com/thumbnail?id=1muPMpLmSFyWeD6UpdNoYeIjtdy6FKHHU&sz=w1600',
+  kiosk: 'https://drive.google.com/thumbnail?id=1jE6YAUqdlRZQBuT4Asxnlbg5hfzqIn1d&sz=w1600',
 };
 
 export interface RouteSpecification {
